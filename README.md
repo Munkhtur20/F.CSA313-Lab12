@@ -79,3 +79,23 @@ Shortest counterexample: initial=1 sequence=[insertCoin, turnCrank] (depth 2) vi
 ```
 
 Хамгийн богино сөрөг жишээ: эхний бохь 1, дараалал [insertCoin, turnCrank], I3 зөрчигдсөн.
+
+## D: Засвар ба дахин баталгаажуулалт
+
+Засварын diff (src/main):
+
+```diff
+diff --git a/src/main/java/mn/edu/must/sqat/GumballMachine.java b/src/main/java/mn/edu/must/sqat/GumballMachine.java
+index f43ac6d..40b9a17 100644
+--- a/src/main/java/mn/edu/must/sqat/GumballMachine.java
++++ b/src/main/java/mn/edu/must/sqat/GumballMachine.java
+@@ -64,6 +64,7 @@ public class GumballMachine {
+             hasCoin = false;
+             state = State.IDLE;
+         } else {
++            hasCoin = false;
+             state = State.SOLD_OUT;
+         }
+         return true;
+```
+
