@@ -65,3 +65,17 @@ stateDiagram-v2
 | - | дурын | refill(n<=0) | n <= 0 | өөрчлөлтгүй (false) | anyState_refillNonPositive_rejectedNoChange |
 
 mvn clean test үр дүн (results/mvn-test-B.txt): Tests run: 16, Failures: 0, Errors: 0, BUILD SUCCESS.
+
+## C: Мини bounded model checker
+
+ExplorerTest.java: events = insertCoin, ejectCoin, turnCrank, refill(2); гүн 0-5 (iterative deepening); эхний бохь 0, 1, 3; инвариант I1-I3.
+Гаралт (results/checker-bug.txt):
+
+```
+Total executions checked (incl. empty): 4095
+Total executions checked (non-empty):   4092
+Violating sequences: 196
+Shortest counterexample: initial=1 sequence=[insertCoin, turnCrank] (depth 2) violated=I3 state=SOLD_OUT hasCoin=true gumballs=0
+```
+
+Хамгийн богино сөрөг жишээ: эхний бохь 1, дараалал [insertCoin, turnCrank], I3 зөрчигдсөн.
