@@ -1,3 +1,4 @@
+16 тест бүгд ногоон тул 13 шилжилт бүр нэг удаа спецификацийн дагуу төлөв, буцаах утга, үлдэгдэл/dispensed-ийн хувьд ажиллаж байгааг батлав. Харин хэдэн event дараалан орох үеийн төлөвийн нийцлийг, мөн I1–I3 инвариантуудыг (жишээ нь hasCoin талбар) шалгаагүй тул алдаа «харагдахгүй» байх боломжтой.
 # Lab 12: Загварт суурилсан тест ба мини model checker
 
 Нэр: Munkhtur Tsogtsaikhan
@@ -41,3 +42,26 @@ stateDiagram-v2
 ```
 
 Шилжилт 13 (IDLE 4, READY 5, SOLD_OUT 4) + эхлэл 2. refill(n <= 0) нь false буцааж төлөв өөрчлөхгүй.
+
+## B: Шилжилтийн хүснэгт ба тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| S1 | [*] | new GumballMachine(n) | n > 0 | IDLE | init_positiveGumballs_goesToIdle |
+| S2 | [*] | new GumballMachine(n) | n == 0 | SOLD_OUT | init_zeroGumballs_goesToSoldOut |
+| 1 | IDLE | insertCoin | - | READY | idle_insertCoin_goesToReady |
+| 2 | IDLE | ejectCoin | - | IDLE | idle_ejectCoin_ignoredStaysIdle |
+| 3 | IDLE | turnCrank | - | IDLE | idle_turnCrank_ignoredStaysIdle |
+| 4 | IDLE | refill(n>0) | - | IDLE | idle_refillPositive_addsAndStaysIdle |
+| 5 | READY | insertCoin | - | READY | ready_insertCoin_ignoredStaysReady |
+| 6 | READY | ejectCoin | - | IDLE | ready_ejectCoin_goesToIdle |
+| 7 | READY | turnCrank | gumballs > 1 | IDLE | ready_turnCrank_gumballsGreaterThanOne_goesToIdle |
+| 8 | READY | turnCrank | gumballs == 1 | SOLD_OUT | ready_turnCrank_lastGumball_goesToSoldOut |
+| 9 | READY | refill(n>0) | - | READY | ready_refillPositive_addsAndStaysReady |
+| 10 | SOLD_OUT | insertCoin | - | SOLD_OUT | soldOut_insertCoin_ignoredStaysSoldOut |
+| 11 | SOLD_OUT | ejectCoin | - | SOLD_OUT | soldOut_ejectCoin_ignoredStaysSoldOut |
+| 12 | SOLD_OUT | turnCrank | - | SOLD_OUT | soldOut_turnCrank_ignoredStaysSoldOut |
+| 13 | SOLD_OUT | refill(n>0) | - | IDLE | soldOut_refillPositive_goesToIdle |
+| - | дурын | refill(n<=0) | n <= 0 | өөрчлөлтгүй (false) | anyState_refillNonPositive_rejectedNoChange |
+
+mvn clean test үр дүн (results/mvn-test-B.txt): Tests run: 16, Failures: 0, Errors: 0, BUILD SUCCESS.
